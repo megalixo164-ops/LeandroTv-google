@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #07090e;
+    --bg-surface: #0e131f;
+    --bg-card: #131927;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    /* Brand Design Tokens */
+    --brand-orange: #FF6B00;
+    --brand-red: #FF1E56;
+    --brand-purple: #8B5CF6;
+    --brand-blue: #2563EB;
+    
+    --border-subtle: #1e293b;
+    --border-brand: rgba(255, 107, 0, 0.25);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #07090e;
+    color: #f8fafc;
+    font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Prevent auto-zoom on mobile inputs */
+  input, select, textarea {
+    font-size: 16px;
+    touch-action: manipulation;
+  }
+
+  @media (min-width: 640px) {
+    input, select, textarea {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* Optimize tap targets on mobile */
+  button, a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Off-screen section rendering performance booster for low-end/mobile phones */
+.mobile-lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}
+
+/* ==========================================================================
+   Brand Identity Gradients (Orange -> Red -> Purple -> Blue)
+   ========================================================================== */
+
+/* 1. Core Brand Gradient for Text */
+.gradient-brand-text {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF1E56 40%, #8B5CF6 75%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-play-text {
+  background: linear-gradient(90deg, #FF6B00 0%, #FF1E56 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-neon {
+  background: linear-gradient(135deg, #FF7A00 0%, #FF1E56 45%, #9333EA 80%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 2. Interactive CTA Button Gradients */
+.btn-brand-primary {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF1E56 50%, #8B5CF6 100%);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 20px -2px rgba(255, 107, 0, 0.35), 0 2px 10px rgba(255, 30, 86, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.btn-brand-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 8px 30px -4px rgba(255, 107, 0, 0.5), 0 4px 18px rgba(255, 30, 86, 0.4);
+}
+
+.btn-brand-primary:active {
+  transform: scale(0.97);
+  filter: brightness(0.95);
+}
+
+.btn-brand-play {
+  background: linear-gradient(90deg, #FF6B00 0%, #FF1E56 100%);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 4px 20px rgba(255, 107, 0, 0.4);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.btn-brand-play:hover {
+  filter: brightness(1.12);
+  transform: scale(1.02);
+  box-shadow: 0 6px 25px rgba(255, 30, 86, 0.55);
+}
+
+.btn-brand-play:active {
+  transform: scale(0.97);
+}
+
+/* 3. Surface & Card Borders */
+.brand-card-border {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(25, 30, 44, 0.7) 0%, rgba(13, 17, 27, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.brand-card-border:hover {
+  border-color: rgba(255, 107, 0, 0.4);
+  box-shadow: 0 12px 35px -10px rgba(255, 107, 0, 0.15), 0 0 20px rgba(139, 92, 246, 0.1);
+}
+
+/* 4. Luxury Background Radial Lighting */
+.bg-radial-brand {
+  background: radial-gradient(circle at 50% -10%, rgba(255, 107, 0, 0.14) 0%, rgba(255, 30, 86, 0.08) 30%, rgba(139, 92, 246, 0.04) 60%, transparent 80%);
+}
+
+.bg-radial-hero {
+  background: radial-gradient(circle at 75% 20%, rgba(255, 30, 86, 0.12) 0%, rgba(139, 92, 246, 0.08) 35%, transparent 70%);
+}
+
+/* 5. Fluid Media Scrubber & Progress Bar */
+.brand-progress-bar {
+  background: linear-gradient(90deg, #FF6B00 0%, #FF1E56 40%, #8B5CF6 75%, #2563EB 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07090e;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B00;
+}

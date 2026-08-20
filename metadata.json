@@ -1,0 +1,6 @@
+{
+  "name": "Leandro TV",
+  "description": "Plataforma de IPTV HD e 4K de alta performance - Teste grátis e planos por R$29,90/mês.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
